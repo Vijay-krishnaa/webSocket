@@ -1,15 +1,26 @@
 import http from "node:http";
 import { WebSocketServer } from "ws";
+import path from "node:path";
+import fs from "node:fs";
 import {} from "ws";
 const PORT = process.env.PORT ?? 9000;
-const httpServer = http.createServer(async function (req, res) {});
+const httpServer = http.createServer(async function (req, res) {
+  const indexFile = await fs.promises.readFile(
+    path.resolve("./index.html"),
+    "utf-8",
+  );
+  res.setHeader("Content-Type", "text/html");
+  return res.end(indexFile);
+});
 const wsServer = new WebSocketServer({ server: httpServer });
 
 wsServer.on("connection", (WebSocket) => {
-  console.log(`webSocket Connection`);
+  console.log(`webSocket Connection.....`);
 });
 wsServer.on("message", (data) => {
-  console.log(`ws message recv`, data.toString());
+  console.log(`ws message recv...`, data.toString());
 });
 
-console.log(`server is running on http://localhost:${PORT}`);
+httpServer.listen(PORT, () => {
+  console.log(`server is running on http://localhost:${PORT}`);
+});
