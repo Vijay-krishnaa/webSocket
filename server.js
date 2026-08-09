@@ -16,9 +16,12 @@ const wsServer = new WebSocketServer({ server: httpServer });
 
 wsServer.on("connection", (WebSocket) => {
   console.log(`webSocket Connection.....`);
-});
-wsServer.on("message", (data) => {
-  console.log(`ws message recv...`, data.toString());
+  WebSocket.on("message", (data) => {
+    console.log(`ws message recv...`, data.toString());
+    wsServer.clients.forEach((client) => {
+      client.send(data.toString());
+    });
+  });
 });
 
 httpServer.listen(PORT, () => {
